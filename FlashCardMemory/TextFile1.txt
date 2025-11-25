@@ -1,0 +1,65 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace FlashCardMemory
+{
+    internal static class Program
+    {
+        private static void Main()
+        {
+            Console.OutputEncoding = Encoding.UTF8;
+            Console.InputEncoding = Encoding.UTF8;
+
+            var cards = new List<Card>
+            {
+                new() { Word = "кіт",    Definition = "cat",   Box = 0, NextShowTime = DateTime.Now },
+                new() { Word = "собака", Definition = "dog",   Box = 0, NextShowTime = DateTime.Now },
+                new() { Word = "яблуко", Definition = "apple", Box = 0, NextShowTime = DateTime.Now }
+            };
+
+            var trainingService = new TrainingService(cards);
+
+            while (true)
+            {
+                var now = DateTime.Now;
+
+                if (trainingService.AllCardsFinished())
+                {
+                    Console.WriteLine("Більше немає слів для вивчення, Ви закінчили!");
+                    break;
+                }
+
+                var card = trainingService.GetNextCard(now);
+
+                if (card is null)
+                {
+                    Console.WriteLine("Ви тимчасово закінчили; поверніться пізніше.");
+                    break;
+                }
+
+                Console.WriteLine();
+                Console.WriteLine($"Слово: {card.Word}");
+                Console.WriteLine("Натисніть Enter, щоб побачити визначення...");
+                Console.ReadLine();
+
+                Console.WriteLine($"Визначення: {card.Definition}");
+                Console.Write("Запам'ятали? (1 - так, 0 - ні, q - вихід): ");
+                var input = Console.ReadLine();
+
+                if (string.Equals(input, "q", StringComparison.OrdinalIgnoreCase))
+                    break;
+
+                var isCorrect = input == "1";
+                trainingService.ProcessAnswer(card, isCorrect, DateTime.Now);
+
+                Console.WriteLine($"Box = {card.Box}, Помилки = {card.ErrorCount}, Наступний показ = {card.NextShowTime}");
+                Console.WriteLine(new string('-', 40));
+            }
+
+            Console.WriteLine();
+            Console.WriteLine("Натисніть Enter для виходу...");
+            Console.ReadLine();
+        }
+    }
+}
