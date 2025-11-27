@@ -1,0 +1,21 @@
+﻿@model Domain.Entities.Card
+
+@{
+    ViewData["Title"] = "Видалення картки";
+}
+
+<h2>@ViewData["Title"]</h2>
+
+<p>Ви дійсно хочете видалити цю картку?</p>
+
+<ul>
+    <li>Id: @Model.Id</li>
+    <li>Слово: @Model.Word</li>
+    <li>Переклад: @Model.Definition</li>
+</ul>
+
+<form asp-action="DeleteCard" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit">Так, видалити</button>
+    <a href="/Admin/Cards">Скасувати</a>
+</form>

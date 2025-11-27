@@ -1,0 +1,32 @@
+﻿@using FlashCardMemory.Web.Models
+
+@{
+    ViewData["Title"] = "Вибір режиму застосунку";
+
+    var currentMode = ViewBag.CurrentMode is AppMode m ? m : AppMode.User;
+}
+
+<h2>Вибір режиму застосунку</h2>
+
+<form asp-action="Index" method="post">
+    <div>
+        <label>
+            <input type="radio" name="mode" value="@AppMode.User"
+                   @(currentMode == AppMode.User ? "checked" : "") />
+            Режим користувача (тренування для обраного користувача)
+        </label>
+    </div>
+    <div>
+        <label>
+            <input type="radio" name="mode" value="@AppMode.Admin"
+                   @(currentMode == AppMode.Admin ? "checked" : "") />
+            Режим адміністратора (керування картками / користувачами)
+        </label>
+    </div>
+
+    <button type="submit">Продовжити</button>
+</form>
+
+<p>
+    <a asp-controller="Home" asp-action="Index">На головну</a>
+</p>

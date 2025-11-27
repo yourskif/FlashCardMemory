@@ -1,0 +1,48 @@
+﻿@using FlashCardMemory.Web.Models
+
+@{
+    ViewData["Title"] = "Режим тренування";
+    var selected = ViewBag.SelectedMode is TrainingMode tm ? tm : TrainingMode.All;
+}
+
+<h2>Режим тренування</h2>
+
+<p>Оберіть режим тренування:</p>
+
+<form asp-action="Start" method="get">
+    <div>
+        <label>
+            <input type="radio" name="mode" value="@TrainingMode.All"
+                   @(selected == TrainingMode.All ? "checked" : "") />
+            Усі картки
+        </label>
+    </div>
+    <div>
+        <label>
+            <input type="radio" name="mode" value="@TrainingMode.ErrorsOnly"
+                   @(selected == TrainingMode.ErrorsOnly ? "checked" : "") />
+            Картки з помилками
+        </label>
+    </div>
+    <div>
+        <label>
+            <input type="radio" name="mode" value="@TrainingMode.HardOnly"
+                   @(selected == TrainingMode.HardOnly ? "checked" : "") />
+            Важкі картки
+        </label>
+    </div>
+    <div>
+        <label>
+            <input type="radio" name="mode" value="@TrainingMode.NewOnly"
+                   @(selected == TrainingMode.NewOnly ? "checked" : "") />
+            Нові картки
+        </label>
+    </div>
+
+    <button type="submit">Почати тренування</button>
+</form>
+
+<p>
+    <a asp-controller="Mode" asp-action="Index">Назад до вибору режиму застосунку</a> |
+    <a asp-controller="Home" asp-action="Index">На головну</a>
+</p>

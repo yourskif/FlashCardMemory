@@ -1,0 +1,82 @@
+﻿@model Domain.Entities.Card
+@using FlashCardMemory.Web.Models
+
+@{
+    ViewData["Title"] = "Картка";
+
+    TrainingMode mode = TrainingMode.All;
+    if (ViewBag.Mode != null)
+    {
+        mode = (TrainingMode)ViewBag.Mode;
+    }
+
+    bool showAnswer = ViewBag.ShowAnswer == true;
+    var appMode = ViewBag.AppMode;
+    double factor = ViewBag.IntervalFactor ?? 1.0;
+}
+
+<h2>Тренування – картка</h2>
+
+<p><strong>Режим застосунку:</strong> @appMode</p>
+<p><strong>Режим тренування:</strong> @mode</p>
+<p><strong>Коефіцієнт інтервалів:</strong> @factor</p>
+
+<table style="border-collapse:collapse; margin-top:10px;">
+    <tr>
+        <th>Поле</th>
+        <th>Значення</th>
+    </tr>
+    <tr>
+        <td style="padding:4px;"><strong>Слово:</strong></td>
+        <td style="padding:4px;">@Model.Word</td>
+    </tr>
+    <tr>
+        <td style="padding:4px;"><strong>Переклад:</strong></td>
+        <td style="padding:4px;">
+            @if (showAnswer)
+            {
+                @Model.Definition
+            }
+            else
+            {
+                @:&nbsp;
+            }
+        </td>
+    </tr>
+    <tr>
+        <td style="padding:4px;"><strong>Кошик (Box):</strong></td>
+        <td style="padding:4px;">@Model.Box</td>
+    </tr>
+    <tr>
+        <td style="padding:4px;"><strong>Помилки:</strong></td>
+        <td style="padding:4px;">@Model.ErrorCount</td>
+    </tr>
+    <tr>
+        <td style="padding:4px;"><strong>Важке слово (IsHard):</strong></td>
+        <td style="padding:4px;">@Model.IsHard</td>
+    </tr>
+</table>
+
+<div style="margin-top:10px;">
+    <!-- Знаю / Не знаю -->
+    <form asp-action="ProcessAnswer" method="post" style="display:inline;">
+        @Html.AntiForgeryToken()
+        <input type="hidden" name="id" value="@Model.Id" />
+        <input type="hidden" name="mode" value="@mode" />
+        <button type="submit" name="isCorrect" value="true">Знаю</button>
+        <button type="submit" name="isCorrect" value="false">Не знаю</button>
+    </form>
+
+    <!-- Показати відповідь -->
+    <form asp-action="ShowAnswer" method="post" style="display:inline; margin-left:10px;">
+        @Html.AntiForgeryToken()
+        <input type="hidden" name="id" value="@Model.Id" />
+        <input type="hidden" name="mode" value="@mode" />
+        <button type="submit">Показати відповідь</button>
+    </form>
+</div>
+
+<p style="margin-top:15px;">
+    <a asp-controller="Training" asp-action="Options">Назад до вибору режиму тренування</a> |
+    <a asp-controller="Home" asp-action="Index">На головну</a>
+</p>

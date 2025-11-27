@@ -1,0 +1,16 @@
+﻿@{
+    ViewData["Title"] = "Режим адміністратора";
+}
+
+<h2>Режим адміністратора</h2>
+
+<ul>
+    <li><a href="/Cards">Картки (Grid + CRUD)</a></li>
+    <li><a href="/Users">Користувачі (перегляд / вибір поточного)</a></li>
+    <li><a href="/Admin/AppSettings">Налаштування застосунку (settings-app.json)</a></li>
+</ul>
+
+<p>
+    <a asp-controller="Mode" asp-action="Index">Повернутися до вибору режиму застосунку</a> |
+    <a asp-controller="Home" asp-action="Index">На головну</a>
+</p>

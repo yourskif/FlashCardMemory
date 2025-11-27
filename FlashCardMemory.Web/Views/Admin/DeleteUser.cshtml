@@ -1,0 +1,21 @@
+﻿@model Domain.Entities.User
+
+@{
+    ViewData["Title"] = "Видалення користувача";
+}
+
+<h2>@ViewData["Title"]</h2>
+
+<p>Ви дійсно хочете видалити цього користувача?</p>
+
+<ul>
+    <li>Id: @Model.Id</li>
+    <li>Ім'я: @Model.Name</li>
+</ul>
+
+<form asp-action="DeleteUser" method="post">
+    @Html.AntiForgeryToken()
+    <input type="hidden" asp-for="Id" />
+    <button type="submit">Так, видалити</button>
+    <a href="/Admin/Users">Скасувати</a>
+</form>

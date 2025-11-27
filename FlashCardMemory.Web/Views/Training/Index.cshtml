@@ -1,0 +1,29 @@
+﻿@model IReadOnlyList<Domain.Entities.Card>
+
+@{
+    ViewData["Title"] = "Тренування – список карток";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<table border="1" cellpadding="5">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Слово</th>
+            <th>Переклад</th>
+            <th>Кошик</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var card in Model)
+        {
+            <tr>
+                <td>@card.Id</td>
+                <td>@card.Word</td>
+                <td>@card.Definition</td>
+                <td>@card.Box</td>
+            </tr>
+        }
+    </tbody>
+</table>

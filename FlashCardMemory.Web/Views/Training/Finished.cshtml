@@ -1,0 +1,30 @@
+﻿@using FlashCardMemory.Web.Models
+
+@{
+    ViewData["Title"] = "Всі картки завершено";
+
+    var mode = ViewBag.Mode is TrainingMode tm ? tm : TrainingMode.All;
+}
+
+<h2>Всі картки завершено 🎉</h2>
+
+<p>
+    <a asp-controller="Training"
+       asp-action="Start"
+       asp-route-mode="@mode">
+        Почати знову (без скидання прогресу)
+    </a>
+</p>
+
+<p>
+    <a asp-controller="Training"
+       asp-action="ResetAndStart"
+       asp-route-mode="@mode">
+        Скинути прогрес і почати спочатку
+    </a>
+</p>
+
+<p>
+    <a asp-controller="Training" asp-action="Options">Назад до вибору режиму тренування</a> |
+    <a asp-controller="Home" asp-action="Index">На головну</a>
+</p>

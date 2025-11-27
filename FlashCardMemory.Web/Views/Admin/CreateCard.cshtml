@@ -1,0 +1,42 @@
+﻿@model Domain.Entities.Card
+
+@{
+    ViewData["Title"] = "Створення картки";
+}
+
+<h2>@ViewData["Title"]</h2>
+
+<form asp-action="CreateCard" method="post">
+    <div>
+        <label>Слово</label><br />
+        <input asp-for="Word" />
+    </div>
+    <div>
+        <label>Переклад</label><br />
+        <input asp-for="Definition" />
+    </div>
+    <div>
+        <label>Box</label><br />
+        <input asp-for="Box" type="number" />
+    </div>
+    <div>
+        <label>Помилки</label><br />
+        <input asp-for="ErrorCount" type="number" />
+    </div>
+    <div>
+        <label>Важке слово (IsHard)</label><br />
+        <input asp-for="IsHard" type="checkbox" />
+    </div>
+    <div>
+        <label>UserId (необов'язково)</label><br />
+        <input asp-for="UserId" type="number" />
+    </div>
+    <div>
+        <label>NextShowTime</label><br />
+        <input asp-for="NextShowTime" type="datetime-local" />
+    </div>
+
+    <br />
+    <button type="submit">Зберегти</button>
+    <a href="/Admin/Cards">Назад до списку</a>
+</form>

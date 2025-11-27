@@ -1,0 +1,43 @@
+﻿@model IEnumerable<Domain.Entities.User>
+
+@{
+    ViewData["Title"] = "Користувачі (адмін, CRUD)";
+}
+
+<h2>@ViewData["Title"]</h2>
+
+<p>
+    <a href="/Admin/CreateUser">Створити нового користувача</a> |
+    <a href="/Admin/AppSettings">Налаштування застосунку</a> |
+    <a href="/Mode/Index">Повернутися до вибору режиму</a>
+</p>
+
+@if (!Model.Any())
+{
+    <p>Користувачів немає.</p>
+}
+else
+{
+    <table>
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Ім'я</th>
+                <th>Дії</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var user in Model)
+            {
+                <tr>
+                    <td>@user.Id</td>
+                    <td>@user.Name</td>
+                    <td>
+                        <a href="/Admin/EditUser/@user.Id">Редагувати</a> |
+                        <a href="/Admin/DeleteUser/@user.Id">Видалити</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

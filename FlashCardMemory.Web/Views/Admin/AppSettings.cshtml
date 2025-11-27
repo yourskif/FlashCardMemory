@@ -1,0 +1,41 @@
+﻿@model FlashCardMemory.Web.Configuration.AppSettings
+
+@{
+    ViewData["Title"] = "Налаштування застосунку (глобальний адміністратор)";
+}
+
+<h2>Налаштування застосунку (глобальний адміністратор)</h2>
+
+<form asp-action="AppSettings" method="post">
+    @Html.AntiForgeryToken()
+
+    <div>
+        <label for="GlobalAdminLogin">Логін глобального адміністратора</label><br />
+        <input id="GlobalAdminLogin" name="GlobalAdminLogin" type="text"
+               value="@Model.GlobalAdminLogin" />
+    </div>
+
+    <div style="margin-top:8px;">
+        <label for="GlobalAdminPassword">Пароль глобального адміністратора</label><br />
+        <input id="GlobalAdminPassword" name="GlobalAdminPassword" type="password"
+               value="@Model.GlobalAdminPassword" />
+    </div>
+
+    <div style="margin-top:8px;">
+        <label for="DefaultIntervalFactor">Коефіцієнт інтервалів за замовчуванням</label><br />
+        <input id="DefaultIntervalFactor" name="DefaultIntervalFactor" type="number"
+               step="0.1" min="0.1" max="5"
+               value="@Model.DefaultIntervalFactor.ToString(System.Globalization.CultureInfo.InvariantCulture)" />
+    </div>
+
+    <p style="margin-top:8px;">
+        1.0 – стандартні інтервали, 2.0 – повільніше, 0.5 – швидше.
+    </p>
+
+    <button type="submit">Зберегти</button>
+</form>
+
+<p style="margin-top:15px;">
+    <a asp-controller="Admin" asp-action="Index">Назад до меню адміністратора</a> |
+    <a asp-controller="Home" asp-action="Index">На головну</a>
+</p>
