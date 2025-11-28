@@ -1,0 +1,41 @@
+﻿@model FlashCardMemory.Web.Models.GlobalAdminLoginViewModel
+
+@{
+    ViewData["Title"] = "Вхід глобального адміністратора";
+}
+
+<h2>Вхід глобального адміністратора</h2>
+
+<p>
+    Введіть логін і пароль глобального адміністратора, щоб отримати доступ
+    до керування користувачами та налаштувань застосунку.
+</p>
+
+<form asp-action="GlobalLogin" method="post">
+    @Html.AntiForgeryToken()
+
+    <input type="hidden" asp-for="ReturnUrl" />
+
+    <div>
+        <label asp-for="Login"></label><br />
+        <input asp-for="Login" />
+        <span asp-validation-for="Login" style="color:red"></span>
+    </div>
+
+    <div style="margin-top:8px;">
+        <label asp-for="Password"></label><br />
+        <input asp-for="Password" />
+        <span asp-validation-for="Password" style="color:red"></span>
+    </div>
+
+    <div style="margin-top:12px;">
+        <button type="submit">Увійти</button>
+        <a asp-controller="Admin" asp-action="Index" style="margin-left:10px;">Скасувати</a>
+    </div>
+</form>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

@@ -1,43 +1,53 @@
-﻿@model IEnumerable<Domain.Entities.User>
+﻿@model IEnumerable<FlashCardMemory.Web.Models.UserWithCardCountViewModel>
 
 @{
-    ViewData["Title"] = "Користувачі (адмін, CRUD)";
+    ViewData["Title"] = "Керування користувачами";
 }
 
-<h2>@ViewData["Title"]</h2>
+<h2>Керування користувачами</h2>
 
-<p>
-    <a href="/Admin/CreateUser">Створити нового користувача</a> |
-    <a href="/Admin/AppSettings">Налаштування застосунку</a> |
-    <a href="/Mode/Index">Повернутися до вибору режиму</a>
+<p style="color: darkred;">
+    Увага: ця сторінка доступна тільки після входу як <strong>глобальний адміністратор</strong>.
 </p>
 
-@if (!Model.Any())
-{
-    <p>Користувачів немає.</p>
-}
-else
-{
-    <table>
-        <thead>
+<p>
+    <a asp-controller="Admin" asp-action="CreateUser">Створити нового користувача</a>
+</p>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Ім'я</th>
+            <th>Кількість карток</th>
+            <th>Дії</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var u in Model)
+        {
             <tr>
-                <th>Id</th>
-                <th>Ім'я</th>
-                <th>Дії</th>
+                <td>@u.Id</td>
+                <td>@u.Name</td>
+                <td>@u.CardCount</td>
+                <td>
+                    <a asp-controller="Admin" asp-action="EditUser" asp-route-id="@u.Id">Редагувати</a> |
+                    <form asp-controller="Admin"
+                          asp-action="DeleteUser"
+                          asp-route-id="@u.Id"
+                          method="post"
+                          style="display:inline"
+                          onsubmit="return confirm('Видалити користувача та всі його картки?');">
+                        <button type="submit">Видалити</button>
+                    </form>
+                </td>
             </tr>
-        </thead>
-        <tbody>
-            @foreach (var user in Model)
-            {
-                <tr>
-                    <td>@user.Id</td>
-                    <td>@user.Name</td>
-                    <td>
-                        <a href="/Admin/EditUser/@user.Id">Редагувати</a> |
-                        <a href="/Admin/DeleteUser/@user.Id">Видалити</a>
-                    </td>
-                </tr>
-            }
-        </tbody>
-    </table>
-}
+        }
+    </tbody>
+</table>
+
+<p style="margin-top: 10px;">
+    <a asp-controller="Admin" asp-action="Index">
+        Назад до меню адміністратора
+    </a>
+</p>

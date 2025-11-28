@@ -4,48 +4,52 @@
     ViewData["Title"] = "Картки (адмін)";
 }
 
-<h2>@ViewData["Title"]</h2>
+<h2>Картки (адмін)</h2>
 
 <p>
-    <a href="/Admin/CreateCard">Створити нову картку</a>
+    <a asp-action="CreateCard">Створити нову картку</a> |
+    <a asp-action="Index">Повернутися до адмін-меню</a>
 </p>
 
-@if (!Model.Any())
-{
-    <p>Карток немає.</p>
-}
-else
-{
-    <table>
-        <thead>
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Слово</th>
+            <th>Переклад / визначення</th>
+            <th>Box</th>
+            <th>Помилки</th>
+            <th>Важке (IsHard)</th>
+            <th>UserId</th>
+            <th>Дії</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var c in Model)
+        {
             <tr>
-                <th>Id</th>
-                <th>Слово</th>
-                <th>Переклад</th>
-                <th>Box</th>
-                <th>Помилки</th>
-                <th>IsHard</th>
-                <th>UserId</th>
-                <th>Дії</th>
+                <td>@c.Id</td>
+                <td>@c.Word</td>
+                <td>@c.Definition</td>
+                <td>@c.Box</td>
+                <td>@c.ErrorCount</td>
+                <td>@c.IsHard</td>
+                <td>@c.UserId</td>
+                <td>
+                    <a asp-action="EditCard" asp-route-id="@c.Id">Редагувати</a> |
+
+                    <form asp-action="DeleteCard"
+                          asp-route-id="@c.Id"
+                          method="post"
+                          style="display:inline">
+                        @Html.AntiForgeryToken()
+                        <button type="submit"
+                                onclick="return confirm('Видалити картку?');">
+                            Видалити
+                        </button>
+                    </form>
+                </td>
             </tr>
-        </thead>
-        <tbody>
-            @foreach (var card in Model)
-            {
-                <tr>
-                    <td>@card.Id</td>
-                    <td>@card.Word</td>
-                    <td>@card.Definition</td>
-                    <td>@card.Box</td>
-                    <td>@card.ErrorCount</td>
-                    <td>@card.IsHard</td>
-                    <td>@card.UserId</td>
-                    <td>
-                        <a href="/Admin/EditCard/@card.Id">Редагувати</a> |
-                        <a href="/Admin/DeleteCard/@card.Id">Видалити</a>
-                    </td>
-                </tr>
-            }
-        </tbody>
-    </table>
-}
+        }
+    </tbody>
+</table>

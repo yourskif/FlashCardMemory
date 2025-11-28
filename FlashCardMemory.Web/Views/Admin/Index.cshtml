@@ -1,16 +1,33 @@
 ﻿@{
-    ViewData["Title"] = "Режим адміністратора";
+    ViewData["Title"] = "Адмін-меню";
 }
 
-<h2>Режим адміністратора</h2>
+<h1>Адмін-меню</h1>
+
+<p>
+    Поточний режим: <strong>Адміністратор</strong>
+</p>
 
 <ul>
-    <li><a href="/Cards">Картки (Grid + CRUD)</a></li>
-    <li><a href="/Users">Користувачі (перегляд / вибір поточного)</a></li>
-    <li><a href="/Admin/AppSettings">Налаштування застосунку (settings-app.json)</a></li>
+    <li>
+        <a asp-controller="Admin" asp-action="Cards">
+            Керування картками
+        </a>
+    </li>
+    <li>
+        <a asp-controller="Admin" asp-action="Users">
+            Керування користувачами
+        </a>
+    </li>
+    <li>
+        <a asp-controller="Admin" asp-action="AppSettings">
+            Налаштування застосунку
+        </a>
+    </li>
 </ul>
 
 <p>
-    <a asp-controller="Mode" asp-action="Index">Повернутися до вибору режиму застосунку</a> |
-    <a asp-controller="Home" asp-action="Index">На головну</a>
+    <a asp-controller="Mode" asp-action="Index">
+        Повернутися до вибору режиму
+    </a>
 </p>

@@ -69,7 +69,9 @@ namespace FlashCardMemory.Web.Controllers
         // /Training → /Training/Options
         public IActionResult Index() => RedirectToAction(nameof(Options));
 
-        // GET: вибір режиму тренування
+        /// <summary>
+        /// Вибір режиму тренування (All / ErrorsOnly / HardOnly / NewOnly).
+        /// </summary>
         [HttpGet]
         public IActionResult Options()
         {
@@ -77,15 +79,9 @@ namespace FlashCardMemory.Web.Controllers
             return View();
         }
 
-        // POST: приймаємо вибраний режим і переходимо до Start
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public IActionResult Options(TrainingMode mode)
-        {
-            return RedirectToAction(nameof(Start), new { mode });
-        }
-
-        // Старт тренування для обраного режиму
+        /// <summary>
+        /// Старт тренування для обраного режиму.
+        /// </summary>
         [HttpGet]
         public IActionResult Start(TrainingMode mode = TrainingMode.All)
         {
@@ -105,6 +101,7 @@ namespace FlashCardMemory.Web.Controllers
 
             if (card == null)
             {
+                // Немає карток для показу
                 return View(FinishedViewName);
             }
 
@@ -112,7 +109,9 @@ namespace FlashCardMemory.Web.Controllers
             return View("Card", card);
         }
 
-        // Показати відповідь для поточної картки
+        /// <summary>
+        /// Показати відповідь для поточної картки.
+        /// </summary>
         [HttpPost]
         [ValidateAntiForgeryToken]
         public IActionResult ShowAnswer(int id, TrainingMode mode)
@@ -139,7 +138,9 @@ namespace FlashCardMemory.Web.Controllers
             return View("Card", card);
         }
 
-        // Обробка відповіді (Знаю / Не знаю) і перехід до наступної картки
+        /// <summary>
+        /// Обробка відповіді (Знаю / Не знаю) і перехід до наступної картки.
+        /// </summary>
         [HttpPost]
         [ValidateAntiForgeryToken]
         public IActionResult ProcessAnswer(int id, bool isCorrect, TrainingMode mode)
@@ -176,6 +177,7 @@ namespace FlashCardMemory.Web.Controllers
         /// Скинути прогрес карток і почати тренування спочатку.
         /// - У режимі користувача: тільки картки поточного користувача.
         /// - У режимі адміністратора: всі картки.
+        /// ВАЖЛИВО: IsHard НЕ змінюємо, щоб режим HardOnly мав сенс.
         /// </summary>
         [HttpGet]
         public IActionResult ResetAndStart(TrainingMode mode = TrainingMode.All)
@@ -195,7 +197,7 @@ namespace FlashCardMemory.Web.Controllers
             {
                 c.Box = 0;
                 c.ErrorCount = 0;
-                c.IsHard = false;
+                // НЕ чіпаємо c.IsHard
                 c.NextShowTime = now;
             }
 

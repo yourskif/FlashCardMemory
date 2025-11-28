@@ -5,55 +5,51 @@ using System.Text.Json;
 namespace FlashCardMemory.Web.Configuration
 {
     /// <summary>
-    /// Завантаження / збереження AppSettings з файлу wwwroot/settings-app.json.
-    /// Аналог WinForms SettingsManager, але для вебу.
+    /// Читання/запис файлу wwwroot/settings-app.json.
+    /// Використовується і для інтервалів, і для логіна/паролю глобального адміністратора.
     /// </summary>
     public static class SettingsManager
     {
-        // Контент-рут веб-додатку (папка проекту FlashCardMemory.Web)
-        private static readonly string SettingsFilePath =
-            Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "settings-app.json");
+        private const string SettingsFileName = "wwwroot/settings-app.json";
 
-        private static readonly JsonSerializerOptions JsonOptions = new JsonSerializerOptions
+        private static readonly JsonSerializerOptions _jsonOptions = new()
         {
             WriteIndented = true
         };
 
         public static AppSettings Load()
         {
+            if (!File.Exists(SettingsFileName))
+            {
+                var defaults = new AppSettings();
+                Save(defaults);
+                return defaults;
+            }
+
             try
             {
-                if (!File.Exists(SettingsFilePath))
-                {
-                    // Якщо файлу нема – створюємо з дефолтами
-                    var defaults = new AppSettings();
-                    Save(defaults);
-                    return defaults;
-                }
+                var json = File.ReadAllText(SettingsFileName);
+                var settings = JsonSerializer.Deserialize<AppSettings>(json, _jsonOptions);
 
-                var json = File.ReadAllText(SettingsFilePath);
-                var settings = JsonSerializer.Deserialize<AppSettings>(json);
+                settings ??= new AppSettings();
+                settings.LastLoadedTime = DateTime.Now;
 
-                return settings ?? new AppSettings();
+                return settings;
             }
             catch
             {
-                // При будь-якій помилці – дефолтні налаштування
                 return new AppSettings();
             }
         }
 
         public static void Save(AppSettings settings)
         {
-            // Гарантуємо, що папка wwwroot існує
-            var dir = Path.GetDirectoryName(SettingsFilePath);
-            if (!string.IsNullOrEmpty(dir) && !Directory.Exists(dir))
-            {
-                Directory.CreateDirectory(dir);
-            }
+            ArgumentNullException.ThrowIfNull(settings);
 
-            var json = JsonSerializer.Serialize(settings, JsonOptions);
-            File.WriteAllText(SettingsFilePath, json);
+            settings.LastLoadedTime = DateTime.Now;
+
+            var json = JsonSerializer.Serialize(settings, _jsonOptions);
+            File.WriteAllText(SettingsFileName, json);
         }
     }
 }

@@ -1,6 +1,7 @@
 ﻿using System;
 using System.IO;
 using FlashCardMemory.Persistence.Data;
+using FlashCardMemory.Web.Configuration;
 using FlashCardMemory.Web.Services;
 using Microsoft.EntityFrameworkCore;
 
@@ -10,10 +11,8 @@ var builder = WebApplication.CreateBuilder(args);
 // ПІДКЛЮЧЕННЯ ДО ІСНУЮЧОЇ БАЗИ WinForms
 // =====================
 
-// Папка Web-проєкту (FlashCardMemory.Web)
 var contentRoot = builder.Environment.ContentRootPath;
 
-// ..\FlashCardMemory.WinForms\bin\Debug\net8.0-windows\flashcards.db
 var dbPath = Path.GetFullPath(
     Path.Combine(
         contentRoot,
@@ -26,11 +25,17 @@ var dbPath = Path.GetFullPath(
 
 var connectionString = $"Data Source={dbPath}";
 
-// DbContext для роботи з існуючою базою
 builder.Services.AddDbContext<FlashcardsDbContext>(options =>
     options.UseSqlite(connectionString));
 
-// MVC (контролери + Razor Views)
+// =====================
+// НАЛАШТУВАННЯ (AppSettings) – глобальний адмін, інтервали тощо
+// =====================
+
+builder.Services.Configure<AppSettings>(
+    builder.Configuration.GetSection("AppSettings"));
+
+// MVC
 builder.Services.AddControllersWithViews();
 
 // =====================
@@ -46,12 +51,9 @@ builder.Services.AddSession(options =>
     options.Cookie.IsEssential = true;
 });
 
-// Наш сервіс для зберігання AppMode / CurrentUserId
 builder.Services.AddScoped<IUserSession, UserSession>();
 
 var app = builder.Build();
-
-// НІЯКИХ EnsureCreated/Migrate – база вже існує у WinForms
 
 if (!app.Environment.IsDevelopment())
 {
@@ -61,12 +63,8 @@ if (!app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 app.UseStaticFiles();
-
 app.UseRouting();
-
-// Обов'язково до UseAuthorization
 app.UseSession();
-
 app.UseAuthorization();
 
 app.MapControllerRoute(

@@ -1,21 +1,16 @@
 ﻿@model Domain.Entities.User
 
-@{
-    ViewData["Title"] = "Редагування користувача";
-}
-
-<h2>@ViewData["Title"]</h2>
+<h2>Редагування користувача</h2>
 
 <form asp-action="EditUser" method="post">
     @Html.AntiForgeryToken()
-    <input asp-for="Id" type="hidden" />
 
-    <div>
-        <label>Ім'я</label><br />
-        <input asp-for="Name" />
-    </div>
+    <input type="hidden" asp-for="Id" />
 
-    <br />
+    <label asp-for="Name">Ім'я</label>
+    <input asp-for="Name" />
+
     <button type="submit">Зберегти</button>
-    <a href="/Admin/Users">Назад до списку</a>
 </form>
+
+<p><a asp-action="Users">Назад до списку</a></p>

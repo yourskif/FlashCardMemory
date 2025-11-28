@@ -1,42 +1,71 @@
-﻿@model Domain.Entities.Card
+﻿@using Domain.Entities
+@model Card
 
 @{
     ViewData["Title"] = "Створення картки";
+    var users = ViewBag.Users as IEnumerable<Domain.Entities.User> ?? Enumerable.Empty<Domain.Entities.User>();
 }
 
-<h2>@ViewData["Title"]</h2>
+<h2>Створення картки</h2>
 
-<form asp-action="CreateCard" method="post">
+<form asp-controller="Admin" asp-action="CreateCard" method="post">
+    @Html.AntiForgeryToken()
+
     <div>
-        <label>Слово</label><br />
+        <label asp-for="Word"></label><br />
         <input asp-for="Word" />
-    </div>
-    <div>
-        <label>Переклад</label><br />
-        <input asp-for="Definition" />
-    </div>
-    <div>
-        <label>Box</label><br />
-        <input asp-for="Box" type="number" />
-    </div>
-    <div>
-        <label>Помилки</label><br />
-        <input asp-for="ErrorCount" type="number" />
-    </div>
-    <div>
-        <label>Важке слово (IsHard)</label><br />
-        <input asp-for="IsHard" type="checkbox" />
-    </div>
-    <div>
-        <label>UserId (необов'язково)</label><br />
-        <input asp-for="UserId" type="number" />
-    </div>
-    <div>
-        <label>NextShowTime</label><br />
-        <input asp-for="NextShowTime" type="datetime-local" />
+        <span asp-validation-for="Word"></span>
     </div>
 
-    <br />
-    <button type="submit">Зберегти</button>
-    <a href="/Admin/Cards">Назад до списку</a>
+    <div>
+        <label asp-for="Definition"></label><br />
+        <input asp-for="Definition" />
+        <span asp-validation-for="Definition"></span>
+    </div>
+
+    <div>
+        <label asp-for="Box"></label><br />
+        <input asp-for="Box" type="number" />
+        <span asp-validation-for="Box"></span>
+    </div>
+
+    <div>
+        <label asp-for="ErrorCount"></label><br />
+        <input asp-for="ErrorCount" type="number" />
+        <span asp-validation-for="ErrorCount"></span>
+    </div>
+
+    <div>
+        <label asp-for="IsHard"></label>
+        <input asp-for="IsHard" type="checkbox" />
+        <span asp-validation-for="IsHard"></span>
+    </div>
+
+    <div>
+        <label asp-for="UserId">UserId (необов'язково)</label><br />
+        <select asp-for="UserId">
+            <option value="">-- без користувача --</option>
+            @foreach (var u in users)
+            {
+                <option value="@u.Id">@u.Name</option>
+            }
+        </select>
+        <span asp-validation-for="UserId"></span>
+    </div>
+
+    <div>
+        <label asp-for="NextShowTime"></label><br />
+        <input asp-for="NextShowTime" type="datetime-local"
+               value="@(Model.NextShowTime == default ? DateTime.Now.ToString("yyyy-MM-ddTHH:mm") : Model.NextShowTime.ToString("yyyy-MM-ddTHH:mm"))" />
+        <span asp-validation-for="NextShowTime"></span>
+    </div>
+
+    <p>
+        <button type="submit">Зберегти</button>
+        <a asp-controller="Admin" asp-action="Cards">Назад до списку</a>
+    </p>
 </form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,32 +1,55 @@
 ﻿@using FlashCardMemory.Web.Models
+@model AppModeViewModel
 
 @{
     ViewData["Title"] = "Вибір режиму застосунку";
-
-    var currentMode = ViewBag.CurrentMode is AppMode m ? m : AppMode.User;
 }
 
-<h2>Вибір режиму застосунку</h2>
-
-<form asp-action="Index" method="post">
-    <div>
-        <label>
-            <input type="radio" name="mode" value="@AppMode.User"
-                   @(currentMode == AppMode.User ? "checked" : "") />
-            Режим користувача (тренування для обраного користувача)
-        </label>
-    </div>
-    <div>
-        <label>
-            <input type="radio" name="mode" value="@AppMode.Admin"
-                   @(currentMode == AppMode.Admin ? "checked" : "") />
-            Режим адміністратора (керування картками / користувачами)
-        </label>
-    </div>
-
-    <button type="submit">Продовжити</button>
-</form>
+<h1>FlashCardMemory – вибір режиму</h1>
 
 <p>
-    <a asp-controller="Home" asp-action="Index">На головну</a>
+    Оберіть, як ви хочете працювати із застосунком:
 </p>
+
+<form asp-action="Index" method="post">
+    @Html.AntiForgeryToken()
+
+    <fieldset style="border:none; padding:0; margin:0;">
+        <legend style="font-weight:bold; margin-bottom:8px;">
+            Режим застосунку
+        </legend>
+
+        <div style="margin-bottom:4px;">
+            <input type="radio"
+                   asp-for="SelectedMode"
+                   value="@AppMode.User"
+                   id="mode-user" />
+            <label for="mode-user">
+                <strong>Режим користувача</strong>
+                – тренування для обраного користувача.
+            </label>
+        </div>
+
+        <div style="margin-bottom:4px;">
+            <input type="radio"
+                   asp-for="SelectedMode"
+                   value="@AppMode.Admin"
+                   id="mode-admin" />
+            <label for="mode-admin">
+                <strong>Режим адміністратора</strong>
+                – керування картками та користувачами, налаштування застосунку.
+            </label>
+        </div>
+    </fieldset>
+
+    <div style="margin-top:10px;">
+        <button type="submit">Продовжити</button>
+    </div>
+</form>
+
+@if (!string.IsNullOrEmpty(Model?.Message))
+{
+    <p style="color:red; margin-top:10px;">
+        @Model.Message
+    </p>
+}

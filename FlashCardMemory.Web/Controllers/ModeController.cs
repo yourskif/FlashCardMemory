@@ -13,44 +13,58 @@ namespace FlashCardMemory.Web.Controllers
             _userSession = userSession;
         }
 
-        // GET: /Mode
+        /// <summary>
+        /// GET: /Mode
+        /// Головна сторінка вибору режиму застосунку.
+        /// </summary>
         [HttpGet]
         public IActionResult Index()
         {
-            // Беремо значення з сесії (може бути null, якщо ще не вибирали)
-            AppMode? storedMode = _userSession.AppMode;
+            var vm = new AppModeViewModel
+            {
+                // Якщо в сесії вже є режим — показуємо його,
+                // інакше за замовчуванням User.
+                SelectedMode = _userSession.AppMode,
+                Message = null
+            };
 
-            var currentMode = storedMode.HasValue
-                ? storedMode.Value
-                : AppMode.User;
-
-            ViewBag.AppMode = currentMode;
-            return View();
+            return View(vm);
         }
 
-        // POST: /Mode
+        /// <summary>
+        /// POST: /Mode
+        /// Обробка вибору режиму.
+        /// </summary>
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public IActionResult Index(AppMode mode)
+        public IActionResult Index(AppModeViewModel model)
         {
-            // формально, щоб задовольнити аналізатор S6967
             if (!ModelState.IsValid)
             {
-                ViewBag.AppMode = AppMode.User;
-                return View();
+                model.Message = "Оберіть режим застосунку.";
+                return View(model);
             }
 
-            // зберігаємо вибір у сесії
-            _userSession.AppMode = mode;
+            // Зберігаємо обраний режим у «сесії» користувача
+            _userSession.AppMode = model.SelectedMode;
+            // При зміні режиму очищаємо поточного користувача
+            _userSession.CurrentUserId = null;
 
-            if (mode == AppMode.Admin)
+            // Навігація за логікою, як у WinForms:
+            if (model.SelectedMode == AppMode.User)
             {
-                // перехід у меню адміністратора
+                // Спочатку вибір користувача
+                return RedirectToAction("Index", "Users");
+            }
+
+            if (model.SelectedMode == AppMode.Admin)
+            {
+                // Меню адміністратора
                 return RedirectToAction("Index", "Admin");
             }
 
-            // режим користувача → одразу до вибору режиму тренування
-            return RedirectToAction("Options", "Training");
+            // Запасний варіант — на стартову сторінку
+            return RedirectToAction("Index", "Home");
         }
     }
 }

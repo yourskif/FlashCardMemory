@@ -1,20 +1,14 @@
 ﻿@model Domain.Entities.User
 
-@{
-    ViewData["Title"] = "Створення користувача";
-}
-
-<h2>@ViewData["Title"]</h2>
+<h2>Створення користувача</h2>
 
 <form asp-action="CreateUser" method="post">
     @Html.AntiForgeryToken()
 
-    <div>
-        <label>Ім'я</label><br />
-        <input asp-for="Name" />
-    </div>
+    <label asp-for="Name">Ім'я</label>
+    <input asp-for="Name" />
 
-    <br />
-    <button type="submit">Зберегти</button>
-    <a href="/Admin/Users">Назад до списку</a>
+    <button type="submit">Створити</button>
 </form>
+
+<p><a asp-action="Users">Назад до списку</a></p>

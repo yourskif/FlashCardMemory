@@ -4,41 +4,51 @@
     ViewData["Title"] = "Редагування картки";
 }
 
-<h2>@ViewData["Title"]</h2>
+<h2>Редагування картки</h2>
 
 <form asp-action="EditCard" method="post">
-    <input asp-for="Id" type="hidden" />
+    @Html.AntiForgeryToken()
+
+    <input type="hidden" asp-for="Id" />
 
     <div>
-        <label>Слово</label><br />
+        <label asp-for="Word">Слово</label>
         <input asp-for="Word" />
     </div>
+
     <div>
-        <label>Переклад</label><br />
+        <label asp-for="Definition">Переклад / визначення</label>
         <input asp-for="Definition" />
     </div>
+
     <div>
-        <label>Box</label><br />
-        <input asp-for="Box" type="number" />
+        <label asp-for="Box">Box</label>
+        <input asp-for="Box" />
     </div>
+
     <div>
-        <label>Помилки</label><br />
-        <input asp-for="ErrorCount" type="number" />
+        <label asp-for="ErrorCount">Помилки</label>
+        <input asp-for="ErrorCount" />
     </div>
+
     <div>
-        <label>Важке слово (IsHard)</label><br />
-        <input asp-for="IsHard" type="checkbox" />
+        <label asp-for="IsHard">Важке слово</label>
+        <input type="checkbox" asp-for="IsHard" />
     </div>
+
     <div>
-        <label>UserId (необов'язково)</label><br />
-        <input asp-for="UserId" type="number" />
+        <label asp-for="UserId">UserId (необов'язково)</label>
+        <input asp-for="UserId" />
     </div>
+
     <div>
-        <label>NextShowTime</label><br />
+        <label asp-for="NextShowTime">NextShowTime</label>
         <input asp-for="NextShowTime" type="datetime-local" />
     </div>
 
-    <br />
     <button type="submit">Зберегти</button>
-    <a href="/Admin/Cards">Назад до списку</a>
 </form>
+
+<p>
+    <a asp-action="Cards">Назад</a>
+</p>
