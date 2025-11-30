@@ -1,0 +1,82 @@
+﻿@using FlashCardMemory.Web.Configuration
+@model AppSettings
+
+@{
+    ViewData["Title"] = "Налаштування застосунку";
+    var message = TempData["Message"] as string;
+}
+
+<div class="row">
+    <div class="col-md-8 mx-auto">
+
+        <div class="card shadow-sm">
+            <div class="card-body">
+
+                <h2 class="card-title mb-3">Налаштування застосунку</h2>
+
+                <div class="alert alert-warning">
+                    <strong>Увага:</strong> ця сторінка доступна тільки глобальному адміністратору.
+                </div>
+
+                @if (!string.IsNullOrEmpty(message))
+                {
+                    <div class="alert alert-success">
+                        @message
+                    </div>
+                }
+
+                <form asp-action="AppSettings" method="post">
+                    @Html.AntiForgeryToken()
+
+                    <div class="mb-3">
+                        <label asp-for="GlobalAdminLogin" class="form-label"></label>
+                        <input asp-for="GlobalAdminLogin" class="form-control" />
+                        <span asp-validation-for="GlobalAdminLogin" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="GlobalAdminPassword" class="form-label"></label>
+                        <input asp-for="GlobalAdminPassword" class="form-control" type="password" />
+                        <span asp-validation-for="GlobalAdminPassword" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="ConfirmPassword" class="form-label"></label>
+                        <input asp-for="ConfirmPassword" class="form-control" type="password" />
+                        <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+                    </div>
+
+                    <!-- ВАЖЛИВО: значення з комою для uk-UA -->
+                    <div class="mb-3">
+                        <label asp-for="DefaultIntervalFactor" class="form-label">
+                            Коефіцієнт інтервалів
+                        </label>
+
+                        <select asp-for="DefaultIntervalFactor" class="form-select">
+                            <option value="0,5">0.5</option>
+                            <option value="1">1.0</option>
+                            <option value="1,5">1.5</option>
+                            <option value="2">2.0</option>
+                        </select>
+
+                        <span asp-validation-for="DefaultIntervalFactor" class="text-danger"></span>
+
+                        <div class="form-text">
+                            1.0 – стандартні інтервали, 2.0 – повільніше, 0.5 – швидше.
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">
+                        Зберегти
+                    </button>
+
+                    <a asp-controller="Admin" asp-action="Index" class="btn btn-outline-secondary ms-2">
+                        Повернутися до адмін-меню
+                    </a>
+                </form>
+
+            </div>
+        </div>
+
+    </div>
+</div>

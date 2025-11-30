@@ -1,0 +1,50 @@
+﻿@{
+    ViewData["Title"] = "Головна";
+}
+
+<div class="row">
+    <div class="col-md-8 mx-auto">
+
+        <div class="card shadow-sm">
+            <div class="card-body">
+
+                <h1 class="card-title mb-3">FlashCardMemory – веб</h1>
+
+                <p class="mb-4">
+                    Це веб-версія застосунку для тренування слів методом інтервальних повторень.
+                </p>
+
+                <h2 class="h5">Режим застосунку</h2>
+                <ul class="list-unstyled mb-4">
+                    <li>
+                        <a class="link-primary"
+                           asp-controller="Mode"
+                           asp-action="Index">
+                            Вибір режиму застосунку (користувач / адміністратор)
+                        </a>
+                    </li>
+                </ul>
+
+                <h2 class="h5">Тренування</h2>
+                <ul class="list-unstyled mb-0">
+                    <li class="mb-1">
+                        <a class="link-primary"
+                           asp-controller="Training"
+                           asp-action="Options">
+                            Вибір режиму тренування (усі / з помилками / важкі / нові)
+                        </a>
+                    </li>
+                    <li>
+                        <a class="link-primary"
+                           asp-controller="Training"
+                           asp-action="Start">
+                            Швидкий старт (режим за замовчуванням – All)
+                        </a>
+                    </li>
+                </ul>
+
+            </div>
+        </div>
+
+    </div>
+</div>

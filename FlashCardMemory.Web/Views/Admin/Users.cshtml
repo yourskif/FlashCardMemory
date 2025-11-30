@@ -1,0 +1,93 @@
+﻿@model IEnumerable<FlashCardMemory.Web.Models.UserWithCardCountViewModel>
+
+@{
+    ViewData["Title"] = "Керування користувачами";
+}
+
+<div class="row">
+    <div class="col-md-10 mx-auto">
+
+        <div class="card shadow-sm">
+            <div class="card-body">
+
+                <h2 class="card-title mb-3">Керування користувачами</h2>
+
+                <div class="alert alert-warning py-2">
+                    Увага: ця сторінка доступна тільки після входу як
+                    <strong>глобальний адміністратор</strong>.
+                </div>
+
+                <p class="mb-3">
+                    <a asp-controller="Admin"
+                       asp-action="CreateUser"
+                       class="btn btn-success">
+                        Створити нового користувача
+                    </a>
+                </p>
+
+                @if (Model == null || !Model.Any())
+                {
+                    <p class="text-muted mb-0">
+                        Користувачів поки немає.
+                    </p>
+                }
+                else
+                {
+                    <div class="table-responsive">
+                        <table class="table table-striped table-hover align-middle mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Ім'я</th>
+                                    <th>Кількість карток</th>
+                                    <th style="width: 220px;">Дії</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var u in Model)
+                                {
+                                    <tr>
+                                        <td>@u.Id</td>
+                                        <td>@u.Name</td>
+                                        <td>@u.CardCount</td>
+                                        <td>
+                                            <a asp-controller="Admin"
+                                               asp-action="EditUser"
+                                               asp-route-id="@u.Id"
+                                               class="btn btn-sm btn-outline-primary me-1">
+                                                Редагувати
+                                            </a>
+
+                                            <form asp-controller="Admin"
+                                                  asp-action="DeleteUser"
+                                                  asp-route-id="@u.Id"
+                                                  method="post"
+                                                  class="d-inline"
+                                                  onsubmit="return confirm('Видалити користувача та всі його картки?');">
+                                                @Html.AntiForgeryToken()
+                                                <button type="submit"
+                                                        class="btn btn-sm btn-outline-danger">
+                                                    Видалити
+                                                </button>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+
+                <p class="mt-3 mb-0">
+                    <a asp-controller="Admin"
+                       asp-action="Index"
+                       class="btn btn-outline-secondary">
+                        Назад до меню адміністратора
+                    </a>
+                </p>
+
+            </div>
+        </div>
+
+    </div>
+</div>

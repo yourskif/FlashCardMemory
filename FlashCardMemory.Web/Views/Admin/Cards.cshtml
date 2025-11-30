@@ -1,0 +1,126 @@
+﻿@using Domain.Entities
+@model IEnumerable<Card>
+
+@{
+    ViewData["Title"] = "Картки (адмін)";
+    bool isGlobalAdmin = ViewBag.IsGlobalAdmin == true;
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <div>
+                    @if (isGlobalAdmin)
+                    {
+                        <a asp-controller="Admin"
+                           asp-action="Index"
+                           class="btn btn-outline-secondary btn-sm">
+                            ← Повернутися до адмін-меню
+                        </a>
+                    }
+                    else
+                    {
+                        <a asp-controller="Users"
+                           asp-action="Welcome"
+                           class="btn btn-outline-secondary btn-sm">
+                            ← Повернутися до вітальної сторінки
+                        </a>
+                    }
+                </div>
+
+                <h2 class="mb-0">Картки (адмін)</h2>
+            </div>
+
+            @if (TempData["Message"] is string message && !string.IsNullOrWhiteSpace(message))
+            {
+                <div class="alert alert-info">
+                    @message
+                </div>
+            }
+
+            <div class="mb-3 d-flex flex-wrap gap-2">
+                <a asp-action="CreateCard" class="btn btn-primary">
+                    Створити нову картку
+                </a>
+
+                <a asp-action="ImportCards" class="btn btn-secondary">
+                    Імпорт з JSON
+                </a>
+
+                <a asp-action="ExportCardsJson" class="btn btn-success">
+                    Експорт у JSON
+                </a>
+
+                <form asp-action="ResetAllProgress" method="post" class="d-inline-block">
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="btn btn-warning"
+                            onclick="return confirm('Скинути прогрес усіх карток?');">
+                        Скинути прогрес всіх
+                    </button>
+                </form>
+
+                <form asp-action="ClearAllCards" method="post" class="d-inline-block">
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="btn btn-danger"
+                            onclick="return confirm('Очистити всі картки? Цю дію не можна відмінити.');">
+                        Очистити всі картки
+                    </button>
+                </form>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th>ID</th>
+                            <th>Слово</th>
+                            <th>Переклад / визначення</th>
+                            <th>Box</th>
+                            <th>Помилки</th>
+                            <th>Важке (IsHard)</th>
+                            <th>UserId</th>
+                            <th>Дії</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var card in Model)
+                        {
+                            <tr>
+                                <td>@card.Id</td>
+                                <td>@card.Word</td>
+                                <td>@card.Definition</td>
+                                <td>@card.Box</td>
+                                <td>@card.ErrorCount</td>
+                                <td>@card.IsHard</td>
+                                <td>@(card.UserId?.ToString() ?? "")</td>
+                                <td>
+                                    <div class="btn-group btn-group-sm" role="group">
+                                        <a asp-action="EditCard"
+                                           asp-route-id="@card.Id"
+                                           class="btn btn-outline-primary">
+                                            Редагувати
+                                        </a>
+                                        <form asp-action="DeleteCard"
+                                              asp-route-id="@card.Id"
+                                              method="post"
+                                              class="d-inline">
+                                            @Html.AntiForgeryToken()
+                                            <button type="submit"
+                                                    class="btn btn-outline-danger"
+                                                    onclick="return confirm('Видалити цю картку?');">
+                                                Видалити
+                                            </button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    </div>
+</div>

@@ -1,0 +1,58 @@
+﻿@{
+    ViewData["Title"] = "Адмін-меню";
+    var message = TempData["Message"] as string;
+}
+
+<div class="row">
+    <div class="col-md-8 mx-auto">
+
+        <div class="card shadow-sm">
+            <div class="card-body">
+
+                <h1 class="card-title mb-3">Адмін-меню</h1>
+
+                @if (!string.IsNullOrEmpty(message))
+                {
+                    <div class="alert alert-info py-2">
+                        @message
+                    </div>
+                }
+
+                <ul class="list-group mb-3">
+                    <li class="list-group-item">
+                        <a asp-action="Cards" class="text-decoration-none">
+                            Керування картками
+                        </a>
+                    </li>
+                    <li class="list-group-item">
+                        <a asp-action="ImportCards" class="text-decoration-none">
+                            Імпорт карток з JSON
+                        </a>
+                    </li>
+                    <li class="list-group-item">
+                        <a asp-action="ExportCardsJson" class="text-decoration-none">
+                            Експорт карток у JSON
+                        </a>
+                    </li>
+                    <li class="list-group-item">
+                        <a asp-action="Users" class="text-decoration-none">
+                            Керування користувачами (глобальний адміністратор)
+                        </a>
+                    </li>
+                    <li class="list-group-item">
+                        <a asp-action="AppSettings" class="text-decoration-none">
+                            Налаштування застосунку
+                        </a>
+                    </li>
+                </ul>
+
+                <a asp-controller="Mode" asp-action="Index"
+                   class="btn btn-outline-secondary">
+                    Повернутися до вибору режиму
+                </a>
+
+            </div>
+        </div>
+
+    </div>
+</div>

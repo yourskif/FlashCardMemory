@@ -1,0 +1,71 @@
+﻿@model Domain.Entities.Card
+
+@{
+    ViewData["Title"] = "Редагування картки";
+}
+
+<div class="row">
+    <div class="col-md-8 mx-auto">
+
+        <div class="card shadow-sm">
+            <div class="card-body">
+
+                <h2 class="card-title mb-3">Редагування картки</h2>
+
+                <form asp-action="EditCard" method="post">
+                    @Html.AntiForgeryToken()
+
+                    <input type="hidden" asp-for="Id" />
+
+                    <div class="mb-3">
+                        <label asp-for="Word" class="form-label">Слово</label>
+                        <input asp-for="Word" class="form-control" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Definition" class="form-label">Переклад / визначення</label>
+                        <input asp-for="Definition" class="form-control" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Box" class="form-label">Box</label>
+                        <input asp-for="Box" class="form-control" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="ErrorCount" class="form-label">Помилки</label>
+                        <input asp-for="ErrorCount" class="form-control" />
+                    </div>
+
+                    <div class="form-check mb-3">
+                        <input type="checkbox" asp-for="IsHard" class="form-check-input" id="isHardEdit" />
+                        <label asp-for="IsHard" class="form-check-label" for="isHardEdit">
+                            Важке слово
+                        </label>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="UserId" class="form-label">UserId (необов'язково)</label>
+                        <input asp-for="UserId" class="form-control" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="NextShowTime" class="form-label">NextShowTime</label>
+                        <input asp-for="NextShowTime" type="datetime-local" class="form-control" />
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">
+                        Зберегти
+                    </button>
+
+                    <a asp-action="Cards"
+                       class="btn btn-outline-secondary ms-2">
+                        Назад
+                    </a>
+                </form>
+
+            </div>
+        </div>
+
+    </div>
+</div>

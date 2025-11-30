@@ -1,0 +1,56 @@
+﻿@using FlashCardMemory.Web.Models
+
+@{
+    ViewData["Title"] = "Всі картки завершено";
+    var mode = ViewBag.Mode is TrainingMode tm ? tm : TrainingMode.All;
+}
+
+<div class="row">
+    <div class="col-md-8 mx-auto">
+
+        <div class="card shadow-sm text-center">
+            <div class="card-body">
+
+                <h2 class="card-title mb-3">Всі картки завершено 🎉</h2>
+
+                <p class="mb-4">
+                    Ви пройшли всі картки в обраному режимі.
+                </p>
+
+                <div class="d-grid gap-2 mb-4">
+                    <a asp-controller="Training"
+                       asp-action="Start"
+                       asp-route-mode="@mode"
+                       class="btn btn-primary">
+                        Почати знову (без скидання прогресу)
+                    </a>
+
+                    <a asp-controller="Training"
+                       asp-action="ResetAndStart"
+                       asp-route-mode="@mode"
+                       class="btn btn-outline-danger">
+                        Скинути прогрес і почати спочатку
+                    </a>
+                </div>
+
+                <hr />
+
+                <div class="d-flex justify-content-center gap-2 mt-3">
+                    <a asp-controller="Training"
+                       asp-action="Options"
+                       class="btn btn-outline-secondary">
+                        Вибрати інший режим
+                    </a>
+
+                    <a asp-controller="Mode"
+                       asp-action="Index"
+                       class="btn btn-outline-secondary">
+                        На головну
+                    </a>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</div>

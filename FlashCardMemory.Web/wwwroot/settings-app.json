@@ -1,0 +1,7 @@
+{
+  "GlobalAdminLogin": "admin",
+  "GlobalAdminPassword": "admin123",
+  "ConfirmPassword": "admin123",
+  "DefaultIntervalFactor": 0.5,
+  "LastLoadedTime": "2025-11-30T18:56:20.2940469+02:00"
+}

@@ -1,0 +1,80 @@
+﻿@model Domain.Entities.Card
+
+@{
+    ViewData["Title"] = "Створення картки";
+}
+
+<div class="row">
+    <div class="col-md-8 mx-auto">
+
+        <div class="card shadow-sm">
+            <div class="card-body">
+
+                <h2 class="card-title mb-3">Створення картки</h2>
+
+                <form asp-controller="Admin" asp-action="CreateCard" method="post">
+                    @Html.AntiForgeryToken()
+
+                    <div class="mb-3">
+                        <label asp-for="Word" class="form-label">Слово</label>
+                        <input asp-for="Word" class="form-control" />
+                        <span asp-validation-for="Word" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Definition" class="form-label">Переклад / визначення</label>
+                        <input asp-for="Definition" class="form-control" />
+                        <span asp-validation-for="Definition" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Box" class="form-label">Box</label>
+                        <input asp-for="Box" type="number" class="form-control" />
+                        <span asp-validation-for="Box" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="ErrorCount" class="form-label">Кількість помилок</label>
+                        <input asp-for="ErrorCount" type="number" class="form-control" />
+                        <span asp-validation-for="ErrorCount" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-check mb-3">
+                        <input asp-for="IsHard" type="checkbox" class="form-check-input" id="isHardCheck" />
+                        <label asp-for="IsHard" class="form-check-label" for="isHardCheck">
+                            Важке слово
+                        </label>
+                        <span asp-validation-for="IsHard" class="text-danger d-block"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="UserId" class="form-label">UserId (необов'язково)</label>
+                        <input asp-for="UserId" class="form-control" />
+                        <span asp-validation-for="UserId" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="NextShowTime" class="form-label">Наступний показ</label>
+                        <input asp-for="NextShowTime"
+                               type="datetime-local"
+                               class="form-control" />
+                        <span asp-validation-for="NextShowTime" class="text-danger"></span>
+                    </div>
+
+                    <p class="mb-0">
+                        <button type="submit" class="btn btn-primary">
+                            Зберегти
+                        </button>
+                        <a asp-controller="Admin"
+                           asp-action="Cards"
+                           class="btn btn-outline-secondary ms-2">
+                            Назад до списку
+                        </a>
+                    </p>
+                </form>
+
+            </div>
+        </div>
+
+    </div>
+</div>

@@ -1,0 +1,154 @@
+﻿@using Domain.Services
+@using FlashCardMemory.Web.Configuration
+@model Domain.Entities.Card
+
+@{
+    ViewData["Title"] = "Тренування";
+
+    bool showAnswer = (bool?)ViewBag.ShowAnswer ?? false;
+    TrainingMode mode = ViewBag.Mode is TrainingMode m ? m : TrainingMode.All;
+    double factor = (double?)ViewBag.IntervalFactor ?? 1.0;
+    AppMode appMode = ViewBag.AppMode is AppMode am ? am : AppMode.User;
+}
+
+<style>
+    .training-card-wrapper {
+        min-height: 420px;
+        display: flex;
+        align-items: stretch;
+    }
+
+    .training-card {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+
+    .training-word {
+        font-size: 2rem;
+        font-weight: 600;
+    }
+
+    .training-definition-container {
+        min-height: 110px; /* фіксована висота блоку з відповіддю */
+        display: flex;
+        align-items: center;
+    }
+
+    .training-definition {
+        font-size: 1.5rem;
+    }
+
+    .training-buttons .btn {
+        min-width: 140px;
+    }
+</style>
+
+<div class="container mt-4">
+    <div class="row justify-content-center training-card-wrapper">
+        <div class="col-md-8">
+            <div class="card shadow-sm training-card">
+                <div class="card-body">
+                    <h2 class="card-title mb-3">Тренування</h2>
+
+                    <div class="mb-4">
+                        <span class="badge bg-light text-dark">
+                            Режим: @mode.ToString()
+                        </span>
+                        <span class="badge bg-light text-dark ms-2">
+                            Коефіцієнт інтервалів: @factor
+                        </span>
+                    </div>
+
+                    <div class="mb-4">
+                        <div class="text-muted mb-1">Слово</div>
+                        <div class="training-word">
+                            @Model.Word
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <div class="text-muted mb-1">Переклад / визначення</div>
+
+                        <div class="training-definition-container">
+                            @if (showAnswer)
+                            {
+                                <div class="training-definition">
+                                    @Model.Definition
+                                </div>
+                            }
+                            else
+                            {
+                                <div class="text-muted fst-italic">
+                                    Натисніть "Показати відповідь", або оберіть "Знаю / Не знаю".
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-footer">
+                    <div class="d-flex flex-column gap-3">
+                        <!-- Кнопки тренування -->
+                        <div class="d-flex flex-wrap gap-2 justify-content-between training-buttons">
+                            @if (!showAnswer)
+                            {
+                                <form asp-action="ShowAnswer" method="post" class="me-auto">
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="id" value="@Model.Id" />
+                                    <input type="hidden" name="mode" value="@mode" />
+                                    <input type="hidden" name="factor" value="@factor" />
+                                    <button type="submit" class="btn btn-outline-primary">
+                                        Показати відповідь
+                                    </button>
+                                </form>
+                            }
+
+                            <form asp-action="ProcessAnswer" method="post">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="id" value="@Model.Id" />
+                                <input type="hidden" name="mode" value="@mode" />
+                                <input type="hidden" name="factor" value="@factor" />
+                                <input type="hidden" name="isCorrect" value="true" />
+                                <button type="submit" class="btn btn-success">
+                                    Знаю
+                                </button>
+                            </form>
+
+                            <form asp-action="ProcessAnswer" method="post">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="id" value="@Model.Id" />
+                                <input type="hidden" name="mode" value="@mode" />
+                                <input type="hidden" name="factor" value="@factor" />
+                                <input type="hidden" name="isCorrect" value="false" />
+                                <button type="submit" class="btn btn-danger">
+                                    Не знаю
+                                </button>
+                            </form>
+                        </div>
+
+                        <!-- Навігація з форми тренування -->
+                        <div class="d-flex justify-content-between">
+                            <a asp-action="Options"
+                               class="btn btn-outline-secondary btn-sm">
+                                Завершити тренування
+                            </a>
+
+                            @* Кнопка адмін-меню тільки коли ми реально в режимі Admin *@
+                            @if (appMode == AppMode.Admin)
+                            {
+                                <a asp-controller="Admin"
+                                   asp-action="Index"
+                                   class="btn btn-outline-secondary btn-sm">
+                                    Адмін-меню
+                                </a>
+                            }
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>

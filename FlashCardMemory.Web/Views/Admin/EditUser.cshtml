@@ -1,0 +1,39 @@
+﻿@model Domain.Entities.User
+
+@{
+    ViewData["Title"] = "Редагування користувача";
+}
+
+<div class="row">
+    <div class="col-md-6 mx-auto">
+
+        <div class="card shadow-sm">
+            <div class="card-body">
+
+                <h2 class="card-title mb-3">Редагування користувача</h2>
+
+                <form asp-action="EditUser" method="post">
+                    @Html.AntiForgeryToken()
+
+                    <input type="hidden" asp-for="Id" />
+
+                    <div class="mb-3">
+                        <label asp-for="Name" class="form-label">Ім'я</label>
+                        <input asp-for="Name" class="form-control" />
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">
+                        Зберегти
+                    </button>
+
+                    <a asp-action="Users"
+                       class="btn btn-outline-secondary ms-2">
+                        Назад до списку
+                    </a>
+                </form>
+
+            </div>
+        </div>
+
+    </div>
+</div>

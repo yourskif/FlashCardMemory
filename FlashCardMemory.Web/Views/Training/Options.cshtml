@@ -1,0 +1,153 @@
+﻿@using Domain.Services
+@model object
+
+@{
+    ViewData["Title"] = "Режим тренування";
+
+    var selectedMode = ViewBag.SelectedMode as TrainingMode? ?? TrainingMode.All;
+    double defaultFactor = (double?)ViewBag.DefaultIntervalFactor ?? 1.0;
+    bool returnToWelcome = (bool?)ViewBag.ReturnToWelcome ?? false;
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h2 class="card-title mb-3">Режим тренування</h2>
+                    <p class="text-muted">
+                        Оберіть режим тренування і коефіцієнт інтервалів (як у формі Training у WinForms).
+                    </p>
+
+                    <form asp-action="Start" method="get">
+                        <div class="mb-3">
+                            <label class="form-label fw-bold" for="modeAll">Режим</label>
+
+                            <div class="form-check">
+                                <input class="form-check-input"
+                                       type="radio"
+                                       name="mode"
+                                       id="modeAll"
+                                       value="@TrainingMode.All"
+                                       @(selectedMode == TrainingMode.All ? "checked" : "") />
+                                <label class="form-check-label" for="modeAll">
+                                    Усі картки
+                                </label>
+                            </div>
+
+                            <div class="form-check">
+                                <input class="form-check-input"
+                                       type="radio"
+                                       name="mode"
+                                       id="modeErrors"
+                                       value="@TrainingMode.ErrorsOnly"
+                                       @(selectedMode == TrainingMode.ErrorsOnly ? "checked" : "") />
+                                <label class="form-check-label" for="modeErrors">
+                                    Картки з помилками
+                                </label>
+                            </div>
+
+                            <div class="form-check">
+                                <input class="form-check-input"
+                                       type="radio"
+                                       name="mode"
+                                       id="modeHard"
+                                       value="@TrainingMode.HardOnly"
+                                       @(selectedMode == TrainingMode.HardOnly ? "checked" : "") />
+                                <label class="form-check-label" for="modeHard">
+                                    Важкі картки
+                                </label>
+                            </div>
+
+                            <div class="form-check">
+                                <input class="form-check-input"
+                                       type="radio"
+                                       name="mode"
+                                       id="modeNew"
+                                       value="@TrainingMode.NewOnly"
+                                       @(selectedMode == TrainingMode.NewOnly ? "checked" : "") />
+                                <label class="form-check-label" for="modeNew">
+                                    Нові картки
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold" for="factorSelect">Коефіцієнт інтервалів</label>
+                            <select class="form-select" name="factor" id="factorSelect">
+                                @* 0.5 *@
+                                @if (Math.Abs(defaultFactor - 0.5) < 0.0001)
+                                {
+                                    @:
+                                    <option value="0.5" selected>0.5 (швидше)</option>
+                                }
+                                else
+                                {
+                                    @:
+                                    <option value="0.5">0.5 (швидше)</option>
+                                }
+
+                                @* 1.0 *@
+                                @if (Math.Abs(defaultFactor - 1.0) < 0.0001)
+                                {
+                                    @:
+                                    <option value="1.0" selected>1.0 (стандарт)</option>
+                                }
+                                else
+                                {
+                                    @:
+                                    <option value="1.0">1.0 (стандарт)</option>
+                                }
+
+                                @* 2.0 *@
+                                @if (Math.Abs(defaultFactor - 2.0) < 0.0001)
+                                {
+                                    @:
+                                    <option value="2.0" selected>2.0 (повільніше)</option>
+                                }
+                                else
+                                {
+                                    @:
+                                    <option value="2.0">2.0 (повільніше)</option>
+                                }
+                            </select>
+                            <div class="form-text">
+                                Значення за замовчуванням береться з налаштувань (AppSettings), але ви можете змінити його для поточного тренування.
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-lg w-100">
+                            Почати тренування
+                        </button>
+                    </form>
+                </div>
+
+                <div class="card-footer d-flex justify-content-between">
+                    @* Логіка кнопки "Назад" *@
+                    @if (returnToWelcome)
+                    {
+                        <a asp-controller="Users"
+                           asp-action="Welcome"
+                           class="btn btn-outline-secondary">
+                            Назад до вибору користувача
+                        </a>
+                    }
+                    else
+                    {
+                        <a asp-controller="Mode"
+                           asp-action="Index"
+                           class="btn btn-outline-secondary">
+                            Назад до вибору режиму застосунку
+                        </a>
+                    }
+
+                    <a asp-controller="Home"
+                       asp-action="Index"
+                       class="btn btn-outline-secondary">
+                        На головну
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
